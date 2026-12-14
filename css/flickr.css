@@ -1,3 +1,7 @@
+/* 2026 placeholder: replace cover.png with the final Flickr banner (_b size) when ready */
+.select2-results__option[id*="2026"]:before,
+.card_2026 .image{background-image:url(../images/cover.png); }
+
 .select2-results__option[id*="2025"]:before,
 .card_2025 .image{background-image:url(https://live.staticflickr.com/65535/54985821839_e440c7d7f1_b.jpg); }
 
