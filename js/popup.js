@@ -182,8 +182,8 @@ if(!showCard){
 	var d = new Date();
 	var currentYear = d.getFullYear();
 
-  $('<div class="card_footer"><a href="javascript:self.close();" class="button">close window</a>http://cards.chris-emerson.com' + 
-  ' - All cards &copy;  <a href="mailto:email+cards@chris-emerson.com" target="_blank">Emerson Design</a> ' + currentYear + '</div>')
+  $('<div class="card_footer"><a href="javascript:self.close();" class="button">close window</a>https://cemerson.github.io/cards' + 
+  ' - All cards &copy;  <a href="mailto:emersondesigninc+cards@gmail.com" target="_blank">Emerson Design</a> ' + currentYear + '</div>')
     .insertAfter('.card_comments');
 
 
