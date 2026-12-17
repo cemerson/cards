@@ -683,3 +683,15 @@ body.card_page.card_2024 .card_details a:hover{
     color:#b28149 !important;
     text-decoration:underline !important;
 }
+/* verse quote attribution links (e.g. Cypher) */
+.card_details blockquote a,
+.card_details blockquote a:visited{
+    color:#8a6d3b;
+    text-decoration:none;
+    border-bottom:1px dotted #b1946f;
+}
+.card_details blockquote a:hover,
+.card_details blockquote a:active{
+    color:#5f4a26;
+    border-bottom:1px solid #8a6d3b;
+}
