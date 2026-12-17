@@ -115,10 +115,25 @@ if(!showCard){
   if(mediaHTML != '') $('.card_media').append('<h1>Related Media:</h1>' + mediaHTML);
 
   $("a[rel='colorbox']").colorbox({
-  	maxHeight:'95%'
-  	 // maxWidth:'920px', maxHeight:'700px'
-  	// innerWidth: "920px",
-  	// innerHeight: "700px"
+    maxWidth:'98%',
+    maxHeight:'96%',
+    // Flickr _b images are 1024px on the long side and Colorbox only
+    // scales photos down, never up, so on iPad/desktop the popup stops
+    // at natural size (~80% of screen). Upscale modestly (capped at
+    // 1.5x natural to avoid mush on big monitors) to fill the viewport.
+    onComplete:function(){
+      var img = $('#cboxLoadedContent img.cboxPhoto');
+      if(!img.length || !img[0].naturalWidth) return;
+      var aspect = img[0].naturalWidth / img[0].naturalHeight;
+      var maxW = Math.min($(window).width() * 0.98 - 50, img[0].naturalWidth * 1.5);
+      var maxH = Math.min($(window).height() * 0.96 - 80, img[0].naturalHeight * 1.5);
+      var targetW = Math.min(maxW, maxH * aspect);
+      var targetH = targetW / aspect;
+      if(targetW > img.width() + 2){
+        img.css({width:targetW + 'px', height:targetH + 'px'});
+        $.colorbox.resize({innerWidth:targetW, innerHeight:targetH});
+      }
+    }
   });
 // innerWidth: "900px",
 // 		innerHeight: "504px",
